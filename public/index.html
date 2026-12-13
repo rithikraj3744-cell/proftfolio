@@ -78,6 +78,38 @@ dialog{background:#101014;color:var(--white);border:var(--frame);border-radius:1
 .case{padding:10px 0 12px}.case h3{margin:10px 0;line-height:1.27;max-width:36em}.case>p{max-width:52em}.case small{color:#ff7788}.casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.casegrid section{border:1px solid #ffffff16;border-radius:12px;background:#ffffff04;padding:22px 18px}.casegrid h4{font:600 17px/1.35 Inter;letter-spacing:-.03em;margin-top:15px}.casegrid p{font-size:14px;line-height:1.64;margin:8px 0 0}.lab video{background:black}.lab .actions{position:static}.film p{max-width:95%;line-height:1.45}.film h4{font-size:clamp(40px,5.25vw,85px)}
 @media(max-width:740px){.casegrid{grid-template-columns:1fr}.lab .actions{margin:8px 0 16px}.lab h2{font-size:40px}.case>p{font-size:14px}.film{min-height:480px}.film h4{font-size:40px}.film .tags{gap:4px}}
 .smart{display:flex;flex-direction:column;height:min(755px,89svh);padding:30px 24px 16px}.chattools,.related{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.chattools{margin:22px 0 0;padding-bottom:14px;border-bottom:var(--frame);font-size:13px}.chattools span{color:#a7e3ca;margin-right:auto}.chattools select{background:#201f28;color:white;border:var(--frame);border-radius:9px;padding:7px}.smart .log{max-height:none;flex:1;overflow-y:auto;min-height:120px;padding:18px 6px 12px 0;scrollbar-width:thin}.welcome{margin:9% auto 0;max-width:355px;text-align:center}.star{color:var(--pink);font-size:52px}.smart .welcome p{background:none;padding:0;margin:14px 0;color:#bbb8c6;line-height:1.8}.smart .bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}.bubble.user{background:#34222d;border-radius:18px 18px 2px 18px;margin:16px 0 16px auto;padding:9px 15px;width:fit-content;max-width:90%}.related button{font-size:13px;color:#ff8496;margin:10px 0}.smart .suggest{margin:12px 0;gap:6px}.smart .suggest button{font-size:12px;padding:7px 10px}.smart textarea{background:none;border:none;resize:none;flex:1;min-width:0;color:white;font:16px/1.45 Inter;padding:8px}.smart form{border:1px solid #ffffff36;padding:6px;border-radius:15px;background:#19191e}.smart form button{min-height:44px;border-radius:11px;padding:0 18px;background:var(--red);color:white}.smart .hintline{text-transform:none;letter-spacing:0;font-weight:400;padding-top:10px;text-align:center}.hintline a{color:#ff8496}@media(max-width:700px){.smart{padding:23px 12px 10px}.smart form{margin-bottom:0}.smart .suggest{max-height:74px;overflow:auto}.welcome{margin:5% auto}.smart .welcome h3{font-size:24px}.chattools{gap:7px;font-size:12px}.smart .bubble{font-size:14px}}
+
+.smart .log:has(.welcome){position:relative;isolation:isolate}
+.smart .log:has(.welcome)::before{content:"";position:absolute;inset:0 -18% 0 15%;background:url(/rithikraj.png) right center/contain no-repeat;mask-image:linear-gradient(to right,transparent 25%,#000 70%),linear-gradient(transparent,#000 22%,#000 68%,transparent);mask-composite:intersect;z-index:-1;opacity:.72}
+.smart .log:has(.welcome){overflow:hidden}
+.smart .log .welcome p{max-width:59%;color:#ddd7da;text-shadow:0 1px 5px black}
+.smart .log .welcome h3{text-shadow:0 2px 14px #0009}
+@media(max-width:460px){.smart .log:has(.welcome)::before{inset:0 -32% 0 5%}.smart .log .welcome p{max-width:67%}}
+dialog:has(.smart){width:min(540px,95vw);border-radius:24px;max-height:96dvh;background:#101013;border:1px solid #ffffff25;box-shadow:0 25px 80px #0009}
+dialog:has(.smart) .close{top:19px;right:16px;background:#ffffff09;border:1px solid #ffffff20;border-radius:50%}
+.chat.smart{height:min(675px,93dvh);padding:0 24px 16px;background:radial-gradient(ellipse at 15% 23%,#73152644,transparent 48%)}
+.smart .chattools{margin:0 -24px;padding:15px 63px 15px 22px;background:#141416;border-bottom:1px solid #ffffff15;gap:11px;flex-wrap:nowrap}
+.chattools img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 24%;background:#781126}
+.chattools strong{display:block;font:600 15px Inter}.chattools #aiState{display:block;font:12px Inter;color:#bbb4bb;margin-top:4px}
+#clearChat{margin-left:auto;white-space:nowrap;color:#d7d2d5;font-size:12px}
+.smart .log{min-height:0;overscroll-behavior:contain}
+.smart .log:has(.welcome){display:grid;align-items:center}
+.smart .welcome{text-align:left;max-width:390px;margin:0}
+.smart .welcome small{color:#ff7381;font:700 11px Inter;letter-spacing:2px}
+.smart .welcome h3{font:650 clamp(29px,7vw,43px)/1.15 Inter;letter-spacing:-.055em;text-transform:none;margin:10px 0}
+.welcome h3 span{color:#ff344e}.smart .welcome p{margin:0;line-height:1.6;max-width:350px}
+.smart .suggest{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 18px;max-height:none;gap:9px}
+.smart .suggest button{display:flex;align-items:center;gap:10px;padding:17px 14px;background:#ffffff05;border:1px solid #ffffff1c;border-radius:14px;font:500 14px Inter;color:#fff}
+.smart .suggest svg{color:#ff6179}.smart .suggest button:hover,#clearChat:hover{background:#a21c3233;border-color:#ff6179}
+.smart .suggest.active{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin:10px 0}
+.smart .suggest.active button{white-space:nowrap;padding:8px 12px;font-size:12px;border-radius:24px}
+.smart .bubble.user{background:#99172b;color:white}.smart .assistant{background:#212125;padding:14px 16px;border-radius:16px 16px 16px 3px;margin:6px 0;max-width:95%}
+.smart form{padding:9px;background:#1d1d20;border-radius:19px}.smart form:focus-within{border-color:#ec4b62}
+.smart textarea{outline:none;max-height:100px;field-sizing:content}.smart #send{background:#e31737;width:44px;padding:0;font:24px Inter;border-radius:14px}
+.smart .hintline{font:11px Inter;color:#aaa5a9}
+.videoStatus{display:block;text-align:center;padding:10px;color:white;background:#343439;border-radius:12px;margin:0 auto 12px}.videoStatus[hidden]{display:none}
+@media(max-width:540px),(max-height:570px){.chat.smart{padding:0 14px 12px}.smart .chattools{padding-left:14px;margin:0 -14px;gap:7px}.chattools img{width:34px;height:34px}.chattools strong{font-size:13px}.chattools #aiState,#clearChat{font-size:10px}.smart .suggest button{font-size:12px;padding:13px 8px;gap:5px}.smart .welcome p{font-size:13px}.smart .hintline{font-size:10px}dialog:has(.smart) .close{top:14px}}
+@media(max-height:535px){.smart .suggest{display:none}.smart .welcome small,.smart .hintline{display:none}.smart .welcome h3{font-size:23px;margin:0}}
 </style><script src="/config.js"></script></head><body>
 <div id="intro" class="screen">
  <button id="fast" class="pill">Recruiter · Quick view</button><div class="introName"><div>RITHIKRAJ</div><b>THE SERIES</b></div>
@@ -221,7 +253,32 @@ $('#seasons').innerHTML=seasons.map(([n],i)=>'<button data-season="'+i+'"><small
 const row=$('.filmrow')
 row.insertAdjacentHTML('beforeend',projects.map(([name,repo,url,type,stack,desc,more,path],i)=>'<article class="film" style="--accent:'+colors[i]+'"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="'+path+'"/></svg><div class="row"><span><b>S</b> Original</span>'+(2026)+'</div><small>'+type+'</small><h4>'+name+'</h4><p>'+desc+'</p>'+tags(stack)+'<div class="actions"><button class="btn light" data-project="'+i+'">▶ Watch clip</button>'+link(gh+repo,'GitHub ↗','btn')+'</div></article>').join(''))
 const modal=$('dialog')
-function show(html,wide=false){modal.classList.toggle('wide',wide);$('#content').innerHTML=html;modal.showModal();modal.scrollTop=0}
+function show(html,wide=false){modal.classList.toggle('wide',wide);$('#content').innerHTML=html;modal.showModal();modal.scrollTop=0
+ const video=modal.querySelector('video')
+ if(video)startClip(video)
+}
+function startClip(v){
+ const mp4=v.dataset.clip,base=mp4.slice(0,-4)
+ const urls=v.canPlayType('video/webm; codecs="vp9, opus"')?[base+'.webm',mp4]:[mp4]
+ v.poster=base+'.jpg';v.preload='auto'
+ const retry=document.createElement('button')
+ retry.className='videoStatus';retry.hidden=true;v.after(retry)
+ let timer,index=0,token=0
+ function hint(text){retry.textContent=text;retry.hidden=false}
+ function wait(){clearTimeout(timer);timer=setTimeout(()=>{if(v.isConnected&&v.readyState<3)hint('Taking longer than usual. Retry playback ↻')},6000)}
+ function load(){
+   const id=++token
+   retry.hidden=true;v.src=urls[index];wait()
+   v.play().catch(e=>{if(id===token&&e.name==='NotAllowedError')hint('▶ Play video')})
+ }
+ v.onerror=()=>{clearTimeout(timer);if(!v.isConnected)return
+   if(index+1<urls.length){index++;load()}else hint('Video unavailable. Retry ↻')}
+ v.onplaying=()=>{clearTimeout(timer);retry.hidden=true}
+ v.onwaiting=wait
+ retry.onclick=()=>{if(v.readyState>=3&&!v.error)v.play().catch(()=>load());else{index=(index+1)%urls.length;load()}}
+ modal.addEventListener('close',()=>{clearTimeout(timer);token++;v.onerror=v.onwaiting=null;v.pause();v.removeAttribute('src');v.load()},{once:true})
+ load()
+}
 modal.onclose=()=>{if(modal.open)return;$('#content').replaceChildren()}
 $('.close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
@@ -248,7 +305,7 @@ $('#categories').innerHTML=groups.map(([name,desc,list],i)=>'<button data-group=
 const leaf='<svg viewBox="0 0 24 50">'+Array.from({length:7},(_,i)=>'<path transform="translate('+(12-9*Math.sin(i/6*Math.PI))+' '+(5+6*i)+') rotate('+(i*14-42)+')" d="M1 4Q-6 0 0-5Q4 0 1 4 M3 5Q4-1 11-1Q10 4 3 5"/>').join('')+'</svg>'
 $('#awards').innerHTML=[['Hackathon','AI prototype','I collaborated with other students to present a working demo at a college hackathon.'],['Workshop','Computer vision','I experimented with image processing in a hands-on workshop at BIT.'],['Project','SkillPath','I connected quiz results to individual learning recommendations.'],['Practice','Problem solving','I use LeetCode to practice algorithms and data structures.']].map(([category,name,line])=>'<div class="laurel"><small>'+leaf+category+leaf+'</small><strong>'+name+'</strong><p>'+line+'</p></div>').join('')
 $('#credentials').innerHTML=['Basics of Python','Python Foundation','AI & Computer Vision Workshop'].map((n,i)=>'<div><small>'+(i===2?'BIT · IT Department':'Python · Coursework')+'</small>'+n+'</div>').join('')
-$('#trailer').onclick=()=>show('<video src="/reel.mp4" controls playsinline autoplay aria-label="Rithikraj project reel"></video>',true)
+$('#trailer').onclick=()=>show('<video data-clip="/reel.mp4" controls playsinline autoplay aria-label="Rithikraj project reel"></video>',true)
 $('#view').onclick=()=>{
  const url=$('#download').href
  show('<div class="reader"><a class="btn light" href="'+$('#download').href+'" download="Rithikraj_Resume.pdf">Download Resume</a><iframe title="Rithikraj resume" src="'+url+'"></iframe></div>',true)
@@ -317,7 +374,7 @@ function openProject(i){
  const [name,repo,url,type,stack,desc,more]=projects[i],site='https://'+url+'.vercel.app/'
  const actions=(i===0?link(site+'#download','↓ Get CircuitPad','btn'):'')+link(site,'Live website ↗','btn light')+link(gh+repo,'GitHub ↗','btn')
  const features=cases[i].map(([head,body],k)=>'<section><small>0'+(k+1)+'</small><h4>'+head+'</h4><p>'+body+'</p></section>').join('')
- show('<div class="lab" style="--ink:'+colors[i]+'"><small>Original 0'+(i+1)+'　/　'+type+'</small><h2>'+name+'</h2><video aria-label="'+name+' project short" autoplay muted playsinline controls loop src="'+clips[i]+'"></video><div class="actions">'+actions+'</div><div class="case"><small>What I built</small><h3>'+desc+'</h3><p>'+more+'</p>'+tags(stack)+'<div class="casegrid">'+features+'</div></div></div>',true)
+ show('<div class="lab" style="--ink:'+colors[i]+'"><small>Original 0'+(i+1)+'　/　'+type+'</small><h2>'+name+'</h2><video aria-label="'+name+' project short" autoplay muted playsinline controls loop data-clip="'+clips[i]+'"></video><div class="actions">'+actions+'</div><div class="case"><small>What I built</small><h3>'+desc+'</h3><p>'+more+'</p>'+tags(stack)+'<div class="casegrid">'+features+'</div></div></div>',true)
 }
 const stats={"total": 109, "easy": 57, "medium": 45, "hard": 7, "repos": 16, "days": [{"date": "2026-06-15", "count": 0, "level": 0}, {"date": "2026-06-16", "count": 0, "level": 0}, {"date": "2026-06-17", "count": 0, "level": 0}, {"date": "2026-06-18", "count": 0, "level": 0}, {"date": "2026-06-19", "count": 0, "level": 0}, {"date": "2026-06-20", "count": 0, "level": 0}, {"date": "2026-06-21", "count": 0, "level": 0}, {"date": "2026-06-22", "count": 16, "level": 4}, {"date": "2026-06-23", "count": 0, "level": 0}, {"date": "2026-06-24", "count": 0, "level": 0}, {"date": "2026-06-25", "count": 0, "level": 0}, {"date": "2026-06-26", "count": 0, "level": 0}, {"date": "2026-06-27", "count": 0, "level": 0}, {"date": "2026-06-28", "count": 0, "level": 0}, {"date": "2026-06-29", "count": 0, "level": 0}, {"date": "2026-06-30", "count": 0, "level": 0}, {"date": "2026-07-01", "count": 0, "level": 0}, {"date": "2026-07-02", "count": 0, "level": 0}, {"date": "2026-07-03", "count": 0, "level": 0}, {"date": "2026-07-04", "count": 0, "level": 0}, {"date": "2026-07-05", "count": 0, "level": 0}, {"date": "2026-07-06", "count": 1, "level": 1}, {"date": "2026-07-07", "count": 0, "level": 0}, {"date": "2026-07-08", "count": 0, "level": 0}, {"date": "2026-07-09", "count": 0, "level": 0}, {"date": "2026-07-10", "count": 0, "level": 0}, {"date": "2026-07-11", "count": 6, "level": 3}, {"date": "2026-07-12", "count": 0, "level": 0}, {"date": "2026-07-13", "count": 0, "level": 0}, {"date": "2026-07-14", "count": 0, "level": 0}, {"date": "2026-07-15", "count": 0, "level": 0}, {"date": "2026-07-16", "count": 0, "level": 0}, {"date": "2026-07-17", "count": 0, "level": 0}, {"date": "2026-07-18", "count": 0, "level": 0}, {"date": "2026-07-19", "count": 0, "level": 0}, {"date": "2026-07-20", "count": 0, "level": 0}, {"date": "2026-07-21", "count": 0, "level": 0}, {"date": "2026-07-22", "count": 0, "level": 0}, {"date": "2026-07-23", "count": 0, "level": 0}, {"date": "2026-07-24", "count": 0, "level": 0}, {"date": "2026-07-25", "count": 0, "level": 0}, {"date": "2026-07-26", "count": 0, "level": 0}, {"date": "2026-07-27", "count": 0, "level": 0}, {"date": "2026-07-28", "count": 1, "level": 1}, {"date": "2026-07-29", "count": 0, "level": 0}, {"date": "2026-07-30", "count": 0, "level": 0}, {"date": "2026-07-31", "count": 4, "level": 2}, {"date": "2026-08-01", "count": 6, "level": 3}, {"date": "2026-08-02", "count": 0, "level": 0}, {"date": "2026-08-03", "count": 1, "level": 1}, {"date": "2026-08-04", "count": 0, "level": 0}, {"date": "2026-08-05", "count": 0, "level": 0}, {"date": "2026-08-06", "count": 0, "level": 0}, {"date": "2026-08-07", "count": 0, "level": 0}, {"date": "2026-08-08", "count": 0, "level": 0}, {"date": "2026-08-09", "count": 4, "level": 2}, {"date": "2026-08-10", "count": 1, "level": 1}, {"date": "2026-08-11", "count": 1, "level": 1}, {"date": "2026-08-12", "count": 0, "level": 0}, {"date": "2026-08-13", "count": 0, "level": 0}, {"date": "2026-08-14", "count": 0, "level": 0}, {"date": "2026-08-15", "count": 0, "level": 0}, {"date": "2026-08-16", "count": 6, "level": 3}, {"date": "2026-08-17", "count": 0, "level": 0}, {"date": "2026-08-18", "count": 0, "level": 0}, {"date": "2026-08-19", "count": 0, "level": 0}, {"date": "2026-08-20", "count": 1, "level": 1}, {"date": "2026-08-21", "count": 0, "level": 0}, {"date": "2026-08-22", "count": 2, "level": 1}, {"date": "2026-08-23", "count": 0, "level": 0}, {"date": "2026-08-24", "count": 0, "level": 0}, {"date": "2026-08-25", "count": 0, "level": 0}, {"date": "2026-08-26", "count": 0, "level": 0}, {"date": "2026-08-27", "count": 0, "level": 0}, {"date": "2026-08-28", "count": 0, "level": 0}, {"date": "2026-08-29", "count": 0, "level": 0}, {"date": "2026-08-30", "count": 0, "level": 0}, {"date": "2026-08-31", "count": 0, "level": 0}, {"date": "2026-09-01", "count": 0, "level": 0}, {"date": "2026-09-02", "count": 0, "level": 0}, {"date": "2026-09-03", "count": 0, "level": 0}, {"date": "2026-09-04", "count": 0, "level": 0}, {"date": "2026-09-05", "count": 0, "level": 0}, {"date": "2026-09-06", "count": 0, "level": 0}, {"date": "2026-09-07", "count": 2, "level": 1}, {"date": "2026-09-08", "count": 0, "level": 0}, {"date": "2026-09-09", "count": 3, "level": 2}, {"date": "2026-09-10", "count": 0, "level": 0}, {"date": "2026-09-11", "count": 0, "level": 0}, {"date": "2026-09-12", "count": 1, "level": 1}, {"date": "2026-09-13", "count": 0, "level": 0}, {"date": "2026-09-14", "count": 0, "level": 0}, {"date": "2026-09-15", "count": 0, "level": 0}, {"date": "2026-09-16", "count": 0, "level": 0}, {"date": "2026-09-17", "count": 0, "level": 0}, {"date": "2026-09-18", "count": 0, "level": 0}, {"date": "2026-09-19", "count": 0, "level": 0}, {"date": "2026-09-20", "count": 0, "level": 0}, {"date": "2026-09-21", "count": 0, "level": 0}, {"date": "2026-09-22", "count": 0, "level": 0}, {"date": "2026-09-23", "count": 0, "level": 0}, {"date": "2026-09-24", "count": 0, "level": 0}, {"date": "2026-09-25", "count": 0, "level": 0}, {"date": "2026-09-26", "count": 0, "level": 0}, {"date": "2026-09-27", "count": 0, "level": 0}, {"date": "2026-09-28", "count": 0, "level": 0}, {"date": "2026-09-29", "count": 0, "level": 0}, {"date": "2026-09-30", "count": 0, "level": 0}, {"date": "2026-10-01", "count": 0, "level": 0}, {"date": "2026-10-02", "count": 0, "level": 0}, {"date": "2026-10-03", "count": 0, "level": 0}, {"date": "2026-10-04", "count": 0, "level": 0}, {"date": "2026-10-05", "count": 3, "level": 2}, {"date": "2026-10-06", "count": 1, "level": 1}, {"date": "2026-10-07", "count": 4, "level": 2}, {"date": "2026-10-08", "count": 3, "level": 2}, {"date": "2026-10-09", "count": 2, "level": 1}, {"date": "2026-10-10", "count": 0, "level": 0}, {"date": "2026-10-11", "count": 0, "level": 0}, {"date": "2026-10-12", "count": 5, "level": 3}, {"date": "2026-10-13", "count": 2, "level": 1}, {"date": "2026-10-14", "count": 0, "level": 0}, {"date": "2026-10-15", "count": 0, "level": 0}, {"date": "2026-10-16", "count": 0, "level": 0}, {"date": "2026-10-17", "count": 0, "level": 0}, {"date": "2026-10-18", "count": 10, "level": 4}, {"date": "2026-10-19", "count": 0, "level": 0}, {"date": "2026-10-20", "count": 0, "level": 0}, {"date": "2026-10-21", "count": 0, "level": 0}, {"date": "2026-10-22", "count": 0, "level": 0}, {"date": "2026-10-23", "count": 0, "level": 0}, {"date": "2026-10-24", "count": 0, "level": 0}, {"date": "2026-10-25", "count": 0, "level": 0}, {"date": "2026-10-26", "count": 0, "level": 0}, {"date": "2026-10-27", "count": 0, "level": 0}, {"date": "2026-10-28", "count": 0, "level": 0}, {"date": "2026-10-29", "count": 0, "level": 0}, {"date": "2026-10-30", "count": 2, "level": 1}, {"date": "2026-10-31", "count": 0, "level": 0}, {"date": "2026-11-01", "count": 0, "level": 0}, {"date": "2026-11-02", "count": 0, "level": 0}, {"date": "2026-11-03", "count": 0, "level": 0}, {"date": "2026-11-04", "count": 0, "level": 0}, {"date": "2026-11-05", "count": 0, "level": 0}, {"date": "2026-11-06", "count": 0, "level": 0}, {"date": "2026-11-07", "count": 0, "level": 0}, {"date": "2026-11-08", "count": 0, "level": 0}, {"date": "2026-11-09", "count": 0, "level": 0}, {"date": "2026-11-10", "count": 0, "level": 0}, {"date": "2026-11-11", "count": 0, "level": 0}, {"date": "2026-11-12", "count": 0, "level": 0}, {"date": "2026-11-13", "count": 0, "level": 0}, {"date": "2026-11-14", "count": 0, "level": 0}, {"date": "2026-11-15", "count": 0, "level": 0}, {"date": "2026-11-16", "count": 0, "level": 0}, {"date": "2026-11-17", "count": 0, "level": 0}, {"date": "2026-11-18", "count": 0, "level": 0}, {"date": "2026-11-19", "count": 0, "level": 0}, {"date": "2026-11-20", "count": 0, "level": 0}, {"date": "2026-11-21", "count": 0, "level": 0}, {"date": "2026-11-22", "count": 0, "level": 0}, {"date": "2026-11-23", "count": 0, "level": 0}, {"date": "2026-11-24", "count": 0, "level": 0}, {"date": "2026-11-25", "count": 0, "level": 0}, {"date": "2026-11-26", "count": 0, "level": 0}, {"date": "2026-11-27", "count": 0, "level": 0}, {"date": "2026-11-28", "count": 0, "level": 0}, {"date": "2026-11-29", "count": 0, "level": 0}, {"date": "2026-11-30", "count": 0, "level": 0}, {"date": "2026-12-01", "count": 0, "level": 0}, {"date": "2026-12-02", "count": 0, "level": 0}, {"date": "2026-12-03", "count": 0, "level": 0}, {"date": "2026-12-04", "count": 0, "level": 0}, {"date": "2026-12-05", "count": 0, "level": 0}, {"date": "2026-12-06", "count": 0, "level": 0}, {"date": "2026-12-07", "count": 0, "level": 0}, {"date": "2026-12-08", "count": 0, "level": 0}, {"date": "2026-12-09", "count": 0, "level": 0}, {"date": "2026-12-10", "count": 0, "level": 0}, {"date": "2026-12-11", "count": 0, "level": 0}, {"date": "2026-12-12", "count": 0, "level": 0}, {"date": "2026-12-13", "count": 9, "level": 4}]}
 function renderStats(){
@@ -376,11 +433,13 @@ function resolveQuestion(raw){
  const add=(s,r)=>{parts.push(s);if(r!=null&&!refs.includes(r))refs.push(r)}
  const compare=has(/compar|difference|better|versus|\bvs\b|வித்தியாச/)
  const stack=has(/stack|tech|tool|framework|built with|used|use pann|தொழில்நுட்ப/)
- const follow=has(/\b(it|its|that|this|both|those|them|adhula|athula|idhula|adhu|same|more|features?|demo|link|video|stack|tech|details|tools)\b|அதில்|அதன்/)
+ const follow=has(/\b(it|its|that|this|both|those|them|adhula|athula|idhula|adhu|same|more|features?|demo|github|link|video|stack|tech|details|tools)\b|அதில்|அதன்/)
  const explicit=ids.length
  if(!explicit&&memory.length&&follow&&!has(/all projects|your skills|his skills|his stack|list projects|all skills|what is full stack|what is a tech stack|define|how many projects|how to|build a/))ids=memory.slice()
  else if(ids.length===1&&memory.length&&compare&&has(/\bit\b|adhoda/))ids=[...new Set([...memory,...ids])]
  if(has(/\b(salary|ctc|age|birthday|dob|girlfriend|relationship|gender|religion|caste|married|password|address proof|vayasu|sambalam|dob|parents|family)\b|வயது|சம்பளம்/))return {language,refs:[],text:tx('That personal detail is not listed in the portfolio.','Andha personal detail portfolio-la illa.','அந்தத் தனிப்பட்ட விவரம் இங்கே இல்லை.'),fixed:true}
+ if(has(/^(why hire rithikraj for a developer internship|why (should (we|i) )?hire (him|you|rithikraj))$/))return {language,refs:[0,2,'contact'],fixed:true,text:'Rithikraj has built software across devices and web services. In CircuitPad he connected a Java Android controller to a C# Windows receiver. In SkillPath he turned quiz results into personalized study suggestions. Those projects make him a good candidate for an internship involving app integration or AI features.'}
+ if(q.startsWith('how does rithikraj use ai in skillpath')){memory=[2];return {language,refs:[2],fixed:true,text:'SkillPath uses AI to suggest what to study next. Rithikraj connected the topics a learner missed on a scored assessment to personalized recommendations, so the learner can focus on specific gaps.'}}
  const descriptions=[
  ['CircuitPad turns an Android phone into a Windows racing controller. Drivers can tilt to steer, remap pedals and paddles, and connect by USB or Wi-Fi.','CircuitPad Android phone-a Windows racing controller-a maathum. Phone-a tilt panni steer pannalaam. USB illa Wi-Fi moolama connect pannalaam.','CircuitPad மூலம் ஆண்ட்ராய்டு போனை விண்டோஸ் பந்தயக் கட்டுப்படுத்தியாகப் பயன்படுத்தலாம். USB அல்லது Wi-Fi மூலம் இணைக்கலாம்.'],
  ['TeamSync brings daily tasks, verification, weekly reports, group chat, study resources and LeetCode progress into one team dashboard.','TeamSync-la daily tasks assign panni verify pannalaam. Team chat, weekly reports, aptitude materials, LeetCode progress ellam ore dashboard-la irukkum.','TeamSync-ல் தினசரி பணிகள், சரிபார்ப்பு, வார அறிக்கைகள், குழு உரையாடல் மற்றும் LeetCode முன்னேற்றத்தைப் பார்க்கலாம்.'],
@@ -414,16 +473,26 @@ function resolveQuestion(raw){
 }
 
 function chat(){
- show('<div class="chat smart"><small class="eyebrow">Ask Rithikraj AI</small><div class="chattools"><span id="aiState"></span><span>English</span><button id="clearChat">Clear</button></div><div class="log" role="log" aria-live="polite"></div><div class="suggest"></div><form><textarea id="question" aria-label="Your question" rows="2" maxlength="1200" required placeholder="Ask a question…"></textarea><button type="submit" class="btn light" id="send">Ask ↑</button></form><small class="hintline"></small></div>')
+ show(`<div class="chat smart"><div class="chattools"><img src="/rithikraj.png" alt=""><div><strong>Ask Rithikraj AI</strong><span id="aiState"></span></div><button id="clearChat" title="Clear conversation">↻ New chat</button></div><div class="log" role="log" aria-live="polite"></div><div class="suggest"></div><form><textarea id="question" aria-label="Your question" rows="1" maxlength="1200" required placeholder="Ask about Rithikraj…"></textarea><button type="submit" aria-label="Send question" id="send">↑</button></form><small class="hintline"></small></div>`)
  const log=$('.log'),f=$('#question'),btn=$('#send'),status=$('#aiState'),suggest=$('.suggest')
- const online=window.geminiEnabled===true;const idle='Portfolio Q&A'
+ const online=window.geminiEnabled===true;const idle='Portfolio assistant · English'
  status.textContent=idle
 
- $('.hintline').textContent=online?'Open-ended questions and recent chat may be sent to Google Gemini.':'Portfolio answers · Enter to send · Shift + Enter for a new line'
+ $('.hintline').textContent=online?'Questions and recent chat may be sent to Gemini.':'Portfolio answers · Enter to send · Shift + Enter for a new line'
  function setSuggestions(){
  suggest.replaceChildren()
- const prompts=memory.length?['Which tech stack?','Show features','Compare CircuitPad and TeamSync','Contact']:['Who is Rithikraj?','Show projects','AI skills','LeetCode stats','Resume']
- for(const text of prompts){const el=document.createElement('button');el.textContent=text;el.onclick=()=>{if(!running)ask(text)};suggest.append(el)}
+ const starters=[
+ ['Explore projects','Walk me through all four projects','M3 5h7l2 3h9v12H3Z'],
+ ['AI skills','How does Rithikraj use AI in SkillPath?','M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z'],
+ ['Hiring brief','Why hire Rithikraj for a developer internship?','M3 7h18v13H3ZM8 7V4h8v3M3 12h18M12 11v3'],
+ ['Resume','Show me his Resume','M6 2h8l5 5v15H6ZM14 2v6h5M9 12h7M9 16h5']]
+ const active=turns.length>0
+ suggest.classList.toggle('active',active)
+ const prompts=active?(memory.length===1?['Tech stack','Show features','Live link','GitHub','Contact']:['CircuitPad','TeamSync','SkillPath','AI Image Editor','Contact']).map(t=>[t,t]):starters
+ for(const [label,text,path] of prompts){
+ const el=document.createElement('button')
+ if(path)el.innerHTML=`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${path}"/></svg>`
+ el.append(label);el.onclick=()=>{if(!running)ask(text)};suggest.append(el)}
  }
  function render(m){
  let el=document.createElement('div');el.className='bubble '+m.role;el.textContent=m.content;log.append(el)
@@ -441,7 +510,7 @@ function chat(){
  }
  function init(){
  log.replaceChildren()
- if(!turns.length)log.innerHTML='<div class="welcome"><span class="star">✦</span><h3>What would you like to know?</h3><p>'+'Ask about my work, skills or education.'+' I’ll reply in English.</p></div>'
+ if(!turns.length)log.innerHTML='<div class="welcome"><small>PORTFOLIO GUIDE</small><h3>Meet Rithikraj<span>.</span></h3><p>Explore his AI work, see what he built, or find out how he could fit your team.</p></div>'
  for(const m of turns){render(m);links(m)}setSuggestions();log.scrollTop=log.scrollHeight
  }
  function stop(){running?.abort()}
@@ -455,21 +524,23 @@ function chat(){
  turns.push(user);render(user)
  let result=render(reply)
  const controller=new AbortController()
- running=controller;btn.textContent='Stop';status.textContent='Thinking…'
+ running=controller;btn.textContent='■';btn.setAttribute('aria-label','Stop response');setSuggestions();status.textContent='Thinking…'
  function update(text){result.textContent=text;log.scrollTop=log.scrollHeight}
  update('•••')
  try{
- const fallback=s.text||'Ask me about Rithikraj’s projects, education, skills or contact details. General AI is unavailable here.'
+ const fallback=s.text||'Ask me about Rithikraj’s projects, education, skills or contact details. I can also walk you through CircuitPad or SkillPath.'
  reply.content=fallback
- if(online&&!s.fixed){
+ if(online&&(!s.fixed||(!/^(hi|hey|hello|vanakkam|contact|resume|show me his resume|tech stack|show features|live link|github|circuitpad|teamsync|skillpath|ai image editor|walk me through all four projects|leetcode stats)$/.test(norm(q))&&!/leetcode|github|salary|password|dob|birthday/i.test(q)))){
   try{
    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({history:turns.slice(-7).map(({role,content})=>({role,content:content.slice(0,1200)}))})})
    if(res.ok&&res.headers.get('content-type')?.startsWith('text/plain'))reply.content=(await res.text()).trim()||fallback
   }catch{if(controller.signal.aborted)reply.content='Stopped.'}
  }
  }finally{
- if(log.contains(result)){turns.push(reply);turns=turns.slice(-36);update(reply.content);links(reply);setSuggestions();log.scrollTop=log.scrollHeight}
- running=null;btn.textContent='Ask ↑';status.textContent=idle
+ if(log.contains(result)){const matches=projects.flatMap((p,i)=>reply.content.toLowerCase().includes(p[0].toLowerCase())?[i]:[])
+ if(matches.length){memory=matches;reply.refs=[...new Set([...matches,...reply.refs.filter(r=>typeof r!=='number')])]}
+ turns.push(reply);turns=turns.slice(-36);update(reply.content);links(reply);setSuggestions();log.scrollTop=log.scrollHeight}
+ running=null;btn.textContent='↑';btn.setAttribute('aria-label','Send question');status.textContent=idle
  }
  }
  $('.chat form').onsubmit=e=>{e.preventDefault();ask(f.value.trim())}
