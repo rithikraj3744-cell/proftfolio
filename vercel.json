@@ -1,5 +1,12 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "framework": null,
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/resume_rithikraj_a.pdf",
+      "destination": "/Rithikraj_Resume.pdf",
+      "permanent": false
+    }
   ]
 }

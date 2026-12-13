@@ -1,0 +1,1 @@
+window.geminiEnabled=false;
