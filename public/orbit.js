@@ -1,5 +1,6 @@
 (()=>{
-if(!ids.includes(location.hash.slice(1))&&!location.search.includes('ask'))enter(0)
+// The intro owns normal launches. Deep links are handled by index.html.
+const motionRate=.45
 const box=$('#keyart'),back=$('#space').getContext('2d'),face=$('#front').getContext('2d')
 const tau=Math.PI*2,cos=Math.cos,sin=Math.sin
 let W,H,R,dy=0,x=0,y=0,tx=0,ty=0,t=0,drag=null,angle=0,target=0,frame=0,last=0
@@ -98,15 +99,15 @@ function tick(ms){
  if(paused||document.hidden||$('#site').hidden||modal.open||scrollY>box.offsetHeight+80)return
  frame=requestAnimationFrame(tick)
  if(ms-last<1000/40)return
- t+=Math.min(.12,(ms-last)*.001);last=ms
- x+=(tx-x)*.09;y+=(ty-y)*.09;angle+=(target+scrollY/Math.max(H,1)*.95-angle)*.1;dy=Math.min(scrollY,H)*.09
+ t+=motionRate*Math.min(.12,(ms-last)*.001);last=ms
+ x+=(tx-x)*.055;y+=(ty-y)*.055;angle+=(target+scrollY/Math.max(H,1)*.55-angle)*.065;dy=Math.min(scrollY,H)*.09
  $('.lead').style.setProperty('--turn',(-x*5)+'deg')
  draw()
 }
 function run(){if(!frame)frame=requestAnimationFrame(tick)}
 function toggle(){
  document.body.classList.toggle('still',paused)
- const b=$('#motion');b.textContent=paused?'▶':'Ⅱ';b.title=paused?'Play 3D animation':'Pause 3D animation';b.setAttribute('aria-label',b.title)
+ const b=$('#motion');b.textContent=paused?'â–¶':'â…¡';b.title=paused?'Play 3D animation':'Pause 3D animation';b.setAttribute('aria-label',b.title)
  if(!paused)run()
 }
 $('#motion').onclick=()=>{paused=!paused;toggle()}

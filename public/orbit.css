@@ -21,7 +21,7 @@ header .brand{color:#fff;font-size:11px;letter-spacing:.19em}header .brand i{fon
 #cursor{display:none!important}
 body:not(.still) :is(.tile,.rankcard,.skill,.film,.episode,.poster,.person){transition:transform .23s ease-out,border-color .25s;transform:perspective(1000px) rotateX(var(--ax,0deg)) rotateY(var(--ay,0deg)) translateZ(var(--depth,0px));transform-style:preserve-3d}
 .skill span{transform:translateZ(14px)}
-body.still *,body.still *:before,body.still *:after{animation-play-state:paused!important}
+body.still #site *,body.still #site *:before,body.still #site *:after{animation-play-state:paused!important}
 @media(max-width:1050px){#top{padding-inline:4vw}.lead .btn{padding:0 14px}.lead .actions{gap:8px}.lead .focus button{font-size:11px}.resume3{margin-left:0;font-size:12px}}
 @media(max-width:700px){
 #top{height:auto;padding:min(98vw,62svh) 6vw 78px;background:radial-gradient(ellipse 72% 40% at 50% 24%,#540d21,transparent),#0c0c10}
@@ -39,8 +39,8 @@ body.still *,body.still *:before,body.still *:after{animation-play-state:paused!
 }
 @media(min-width:701px) and (max-width:930px){.lead{width:51%}.lead h1{font-size:10.8vw}#keyart{width:53%}#keyart .mainPhoto{top:24%}}
 @media(min-aspect-ratio:2/1) and (min-width:1150px){#top{min-height:46vw}.lead h1{font-size:9.4vw}#keyart .mainPhoto{height:78%}}
-body.still .lead,body.still .mainPhoto,body.still .introName,body.still .openingPhoto,body.still .openingBottom{animation:none!important}
-#keyart .mainPhoto{transform-origin:50% 43%;will-change:transform;animation:portraitOrbit 8s ease-in-out infinite}
+body.still .lead,body.still .mainPhoto{animation:none!important}
+#keyart .mainPhoto{transform-origin:50% 43%;will-change:transform;animation:portraitOrbit 10s ease-in-out infinite}
 @keyframes portraitOrbit{
  0%,100%{transform:translate3d(-.75%,.7%,0) scale(1)}
  25%{transform:translate3d(.35%,-1.7%,0) scale(1.035)}
@@ -53,10 +53,10 @@ body:not(.still) .depthLayer{translate:0 var(--rise,0px);scale:var(--zoom,1);opa
 body:not(.still) .film{rotate:y var(--side,0deg);scale:var(--size,1)}
 body:not(.still) #keyart .mainPhoto{translate:0 var(--lift,0px)}
 body:not(.still) .lead{translate:0 var(--leadShift,0px)}
-@media(prefers-reduced-motion:reduce){body:not(.still) #keyart .mainPhoto{animation:portraitOrbit 8s ease-in-out infinite!important}}
+@media(prefers-reduced-motion:reduce){body:not(.still) #keyart .mainPhoto{animation:portraitOrbit 10s ease-in-out infinite!important}}
 #keyart #orbitalStage{visibility:hidden;mask-image:linear-gradient(black 68%,transparent 88%)}
 #keyart.rendered #orbitalStage{visibility:visible}
 #keyart.rendered :is(#space,#front,.mainPhoto){visibility:hidden}
-#keyart .mainPhoto{animation:portraitOrbit 4.4s ease-in-out infinite!important}
+
 #keyart canvas{user-select:none}
 
