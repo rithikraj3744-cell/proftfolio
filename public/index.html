@@ -110,20 +110,52 @@ dialog:has(.smart) .close{top:19px;right:16px;background:#ffffff09;border:1px so
 .videoStatus{display:block;text-align:center;padding:10px;color:white;background:#343439;border-radius:12px;margin:0 auto 12px}.videoStatus[hidden]{display:none}
 @media(max-width:540px),(max-height:570px){.chat.smart{padding:0 14px 12px}.smart .chattools{padding-left:14px;margin:0 -14px;gap:7px}.chattools img{width:34px;height:34px}.chattools strong{font-size:13px}.chattools #aiState,#clearChat{font-size:10px}.smart .suggest button{font-size:12px;padding:13px 8px;gap:5px}.smart .welcome p{font-size:13px}.smart .hintline{font-size:10px}dialog:has(.smart) .close{top:14px}}
 @media(max-height:535px){.smart .suggest{display:none}.smart .welcome small,.smart .hintline{display:none}.smart .welcome h3{font-size:23px;margin:0}}
+#intro.screen{height:100dvh;min-height:0;animation:none;background:#030204;isolation:isolate}
+#intro .pill{z-index:6;top:clamp(20px,5vh,54px);background:#111014ab;letter-spacing:.1em}
+#intro #skip{position:absolute;right:4vw}#intro #fast{left:4vw}
+.ident{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 42% 56% at center,#41041280,transparent 80%)}
+.raZoom{width:min(42vw,34vh,325px);transform-origin:51% 52%;animation:raFlight 3.32s cubic-bezier(.6,.01,.7,1) both}
+.raLogo{width:100%;display:block;overflow:visible;filter:drop-shadow(0 0 22px #ff003737)}
+.letterR,.letterA{transform-box:fill-box;transform-origin:center;animation:raForm 1.02s cubic-bezier(.18,.8,.26,1) both}
+.letterA{animation-name:raRise;animation-delay:.16s}
+.raName{position:absolute;top:calc(50% + min(17vw,14vh,134px));padding-left:.57em;font:600 clamp(11px,1vw,16px) Inter;letter-spacing:.57em;color:#ffe7e3;animation:raTitle 2.6s both}
+#raysRA{position:absolute;inset:0;overflow:hidden;animation:lightGate 3.46s both;mix-blend-mode:screen}
+#raysRA i{position:absolute;inset:-10% auto -10% 50%;width:max(1px,var(--w));background:var(--hue);box-shadow:0 0 1vw var(--hue);animation:splitRA 1.16s calc(2.12s + var(--wait)) cubic-bezier(.48,.02,.68,.86) both}
+@keyframes raForm{0%{clip-path:inset(100% 0 0);transform:translate(-24px,18px);opacity:0}100%{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes raRise{0%{clip-path:inset(0 0 100%);transform:translate(30px,-25px);opacity:0}100%{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes raFlight{0%{transform:scale(.75)}65%{transform:scale(1.02);opacity:1}86%{opacity:.9}100%{transform:scale(16);opacity:0}}
+@keyframes raTitle{0%,23%{opacity:0;transform:translateY(12px)}48%,81%{opacity:1;transform:none}100%{opacity:0;letter-spacing:.72em}}
+@keyframes splitRA{0%{transform:translateX(0) scaleX(.04);opacity:0}35%{opacity:.87}70%{transform:translateX(var(--at)) scaleX(1);opacity:.96}100%{transform:translateX(calc(2.1 * var(--at))) scaleX(1.8);opacity:0}}
+@keyframes lightGate{0%,59%{opacity:0}77%,87%{opacity:1}100%{opacity:0}}
+@media(max-width:1100px){header #menu{margin-left:auto}}
+@media(max-width:700px){#intro .pill{font-size:9px;padding:9px}}
+@media(prefers-reduced-motion:reduce){#intro #raysRA{display:none}#intro .raZoom,#intro .raName,#intro .letterR,#intro .letterA{animation:none!important}}
 </style><link rel="stylesheet" href="/orbit.css?v=launch1"><link rel="preload" href="/rithikraj.png" as="image"><script src="/config.js"></script></head><body>
-<div id="intro" class="screen">
- <button id="fast" class="pill">Recruiter · Quick view</button><div class="introName"><div>RITHIKRAJ</div><b>THE SERIES</b></div>
- <div class="openingPhoto portrait"></div>
- <div class="openingBottom"><p class="fields">GENERATIVE AI • FULL-STACK DEVELOPMENT</p><button class="btn light" id="play">▶ &nbsp; Play</button></div>
- <button class="pill" id="skip">Skip intro</button>
-</div>
-<div id="profiles" class="screen" hidden>
- <div><h1>Who's watching?</h1><div id="people"></div><p>Choose a profile to decide where Rithikraj’s story begins.<br>Every episode is available in every profile.</p></div>
-</div>
+<div id="intro" class="screen" aria-label="Rithikraj A opening">
+ <button id="fast" class="pill">Recruiter · Quick view</button>
+ <div class="ident" aria-hidden="true">
+  <div class="raZoom">
+   <svg viewBox="0 0 260 164" class="raLogo">
+    <defs>
+     <linearGradient id="crimson" x2="0.25" y2="1"><stop stop-color="#ff6a60"/><stop offset=".34" stop-color="#ff1639"/><stop offset=".8" stop-color="#c50024"/><stop offset="1" stop-color="#6c0017"/></linearGradient>
+     <linearGradient id="ruby" x2="1" y2=".25"><stop stop-color="#60000c"/><stop offset=".48" stop-color="#ee042b"/><stop offset="1" stop-color="#ff524d"/></linearGradient>
+     <pattern id="grainRA" width="3" height="3" patternUnits="userSpaceOnUse"><path stroke="#fff" opacity=".15" stroke-width=".55" d="M1 0v3"/></pattern>
+     <path id="raR" d="M14 152L45 12H115L143 43L135 77L99 99L120 152H81L58 81L97 60L100 46H73L50 152Z"/>
+     <path id="raA" d="M118 152L194 12H222L246 152H208L197 74L155 152Z"/>
+    </defs>
+    <g class="letterR"><use href="#raR" fill="url(#crimson)"/><use href="#raR" fill="url(#grainRA)"/><path fill="url(#ruby)" d="M58 81L99 99L120 152H81Z"/><path fill="#ff9b8e" d="M45 12H115L117 14H45Z"/></g>
+    <g class="letterA"><use href="#raA" fill="url(#ruby)"/><use href="#raA" fill="url(#grainRA)"/><path fill="url(#crimson)" d="M194 12H222L246 152H208Z"/><path fill="#ff8392" d="M194 12H222L222 14H194Z"/></g>
+   </svg>
+  </div>
+  <div class="raName">RITHIKRAJ A</div>
+ </div>
+ <div id="raysRA" aria-hidden="true"></div>
+ <button class="pill" id="skip">Skip intro &nbsp; ⏭</button>
+</div>
 <div id="site" hidden>
 <header><button class="brand" data-go="top"><i>RA</i> RITHIKRAJ</button>
 <nav></nav><button class="pill contact" data-go="contact">Let's build</button>
-<button id="switch" aria-label="Switch profile"><span class="avatar"></span>▼</button><button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button></header>
+<button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button></header>
 <button id="ask">✦ Ask Rithikraj AI</button><main>
 <section id="top"><button id="motion" aria-label="Pause 3D animation">Ⅱ</button>
  <div id="keyart"><canvas id="space" aria-hidden="true"></canvas><div class="portrait mainPhoto" role="img" aria-label="Illustrated portrait of Rithikraj A"></div>
@@ -196,17 +228,27 @@ const projects=[
 
 ]
 const chapters=['about','journey','originals','picks','skills','moments','story'],names=['About Me','My Journey','My Projects','Top Picks','My Skills','My Achievements','The Full Story']
-const profiles=[['Rithikraj','The full series, in order',''],['Recruiter','Resume, moments & skills first','R'],['Developer','Projects, stack & GitHub first','&lt;/&gt;'],['Creative','The story arc & highlights first','✦']]
+
 const order=[[0,1,2,3,4,5,6],[6,5,4,2,0,1,3],[2,4,3,1,0,5,6],[1,3,5,2,0,4,6]]
 const link=(url,label,cl='')=>'<a class="'+cl+'" target="_blank" rel="noopener" href="'+url+'">'+label+'</a>',tags=s=>'<div class="tags">'+s.split(',').map(x=>'<span>'+x+'</span>').join('')+'</div>'
 let progress={},profile=0
 
 try{progress=JSON.parse(localStorage.getItem('rk.series.v1')||'{}')}catch{}
-function screen(id){for(let el of ['profiles','intro','site'])$('#'+el).hidden=id!==el;window.scrollTo({top:0,behavior:'instant'});$('#cursor').className='';document.title='Rithikraj A — Orbit'}
-function choose(){screen('profiles');$('#people button').focus({preventScroll:true})}
-$('#people').innerHTML=profiles.map(([n,txt,icon],i)=>'<button class="person" data-profile="'+i+'"><span class="avatar a'+i+'">'+icon+'</span>'+n+'<span>'+txt+'</span></button>').join('')
-$('#skip').onclick=choose;$('#play').onclick=choose;$('#switch').onclick=choose
-$('#replay').onclick=()=>{history.replaceState(null,'',location.href.split('#')[0]);screen('intro')}
+function screen(id){for(let el of ['intro','site'])$('#'+el).hidden=id!==el;window.scrollTo({top:0,behavior:'instant'});$('#cursor').className='';document.title='Rithikraj A — Orbit'}
+let introTimer
+function finishIntro(){
+ clearTimeout(introTimer)
+ if(!$('#intro').hidden)enter(0)
+}
+function startIntro(){
+ clearTimeout(introTimer)
+ if($('#intro').hidden)return
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){introTimer=setTimeout(finishIntro,1400);return}
+ introTimer=setTimeout(finishIntro,3650)
+}
+$('#skip').onclick=finishIntro
+$('#replay').onclick=()=>{history.replaceState(null,'',location.href.split('#')[0]);screen('intro');startIntro()}
+
 const labels=['Home','About','Journey','Originals','Top Picks','Skills','Moments','Resume']
 const ids=['top',...chapters,'contact','coding']
 $('nav').innerHTML=labels.map((n,i)=>'<button data-go="'+ids[i]+'">'+n+'</button>').join('')
@@ -221,8 +263,8 @@ function rail(id,html){
 function enter(i){
  document.body.classList.toggle('recruiting',i===1)
  profile=i;menu(false)
- $('#switch .avatar').className='avatar a'+i;$('#switch .avatar').innerHTML=profiles[i][2]
- $('#switch').ariaLabel='Viewing as '+profiles[i][0]+'. Switch profile'
+
+
  for(const j of order[i])$('main').insertBefore($('#'+chapters[j]),$('#contact'))
  let subtitles=['The pilot • Education & interests','5 seasons • 12 episodes','4 originals • From GitHub','10 personal highlights','6 categories','Projects, events & learning','Resume • View & download']
  rail('chapters',order[i].map(j=>'<button class="tile" style="--accent:'+['#6941b5','#b06b22','#c31c36','#108461','#2278b1','#b47825','#7350ba'][j]+';--seen:'+(progress[chapters[j]]||0)+'%" data-go="'+chapters[j]+'"><span class="ghost">'+['S','S01','4','10','{ }','★','CV'][j]+'</span><i>▶</i><small>Episode '+pad(j+1)+'</small><strong>'+names[j]+'</strong><p>'+subtitles[j]+'</p></button>').join(''))
@@ -343,7 +385,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return
  let d=b.dataset
  if(d.focus!=null){group(0,+d.focus);$('#categories').scrollLeft=0;go('skills')}
- if(d.profile!=null){history.replaceState(null,'',location.href.split('#')[0]);enter(+d.profile)}
+
  if(d.go)go(d.go)
  if(d.group!=null)group(+d.group)
  if(d.season!=null)season(+d.season)
@@ -377,7 +419,7 @@ function update(){
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update)
 addEventListener('keydown',e=>{
  if(modal.open){let v=$('video');if(v&&e.target!==v){if(e.key==='ArrowRight')v.currentTime+=3;if(e.key==='ArrowLeft')v.currentTime-=3;if(e.code==='Space'){e.preventDefault();v.paused?v.play():v.pause()}}return}
- if(e.key==='Escape'){if(!$('#intro').hidden)choose();else menu(false)}
+ if(e.key==='Escape'){if(!$('#intro').hidden)finishIntro();else menu(false)}
  if(!$('#site').hidden&&$('#originals').getBoundingClientRect().top<innerHeight/2&&$('#originals').getBoundingClientRect().bottom>innerHeight/2&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
 })
 const cursor=$('#cursor')
@@ -428,19 +470,14 @@ observe.observe($('#coding'))
 $('#story h2').insertAdjacentHTML('afterend','<div class="quick"><button data-go="skills">Skills ↓</button><button data-go="originals">Projects ↓</button><button data-go="contact">Contact ↓</button><a class="quickpdf" href="'+$('#download').href+'" download="Rithikraj_Resume.pdf">Download resume ↓</a></div>')
 function recruiter(){enter(1);document.getElementById("story").scrollIntoView({behavior:"instant"})}
 $('#fast').onclick=recruiter
-$('#play').onclick=()=>{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return choose()
- try{
- const ac=new AudioContext()
- for(let [f,start] of [[66,0],[99,.12],[198,.21],[330,.3]]){
- const osc=ac.createOscillator(),v=ac.createGain();osc.frequency.value=f;osc.type='sine';osc.connect(v).connect(ac.destination)
- let t=ac.currentTime+start;v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.085,t+.04);v.gain.exponentialRampToValueAtTime(.001,t+1.15);osc.start(t);osc.stop(t+1.17)
- }setTimeout(()=>ac.close(),1800)
- }catch{}
- $('#intro').classList.add('sting');$('#play').disabled=true
- setTimeout(()=>{if(!$('#intro').hidden)choose();$('#intro').classList.remove('sting');$('#play').disabled=false},1050)
-}
-
+const lights=['#ff0e30','#ff6e23','#ffdfb5','#cf002d','#ff315a','#7e2afb','#268cff']
+for(let i=0;i<108;i++){
+ const bar=document.createElement('i')
+ const side=(i%2?1:-1),d=(i%54+1)/54
+ bar.style.cssText='--at:'+side*d*62+'vw;--wait:'+((i*13)%31*8)+'ms;--w:'+(i%9===0?1.6:.08+.28*(i%4))+'vw;--hue:'+lights[(i*11)%7]
+ $('#raysRA').append(bar)
+}
+$('#raysRA').addEventListener('animationend',e=>{if(e.animationName==='lightGate')finishIntro()})
 let turns=[],memory=[],preferred='Auto',running=null
 const norm=s=>s.toLowerCase().replaceAll("é","e").replace(/[^a-z0-9+#\u0b80-\u0bff]+/g,' ').trim()
 function distance(a,b){
@@ -576,7 +613,8 @@ function chat(){
  init();if(innerWidth>650)f.focus()
 }
 $('#ask').onclick=chat
-if(new URLSearchParams(location.search).has('ask')){enter(0);chat()}
+if(new URLSearchParams(location.search).has('ask')){enter(0);chat()}
+startIntro()
 </script><script src="/three-160.min.js"></script><script src="/orbit-3d.js"></script><script src="/orbit.js?v=launch1"></script><!--Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
