@@ -15,7 +15,7 @@ header .brand{color:#fff;font-size:11px;letter-spacing:.19em}header .brand i{fon
 .lead .meta{margin:0 0 24px}.lead .blurb{max-width:450px;font-weight:400;line-height:1.65;margin:21px 0;color:#ccc3cb}
 .lead .focus{max-width:450px;gap:8px}.focus button{background:#ffffff06;border-color:#ffffff21;border-radius:28px;font-size:13px;color:#efe6e9;font-weight:500}
 .lead .actions{margin-top:26px}.lead .btn{border-radius:9px;min-height:50px;padding:0 23px}.lead #trailer{background:#ea1235;color:white;box-shadow:0 6px 30px #b009303d}.lead .btn:hover{transform:translateY(-3px);filter:brightness(1.16)}.resume3{font-size:14px;margin-left:9px;font-weight:600}
-#motion{position:absolute;right:5vw;top:calc(100% - 158px);z-index:3;width:40px;height:40px;border-radius:50%;background:#0d0b1099;border:1px solid #fff4;color:#fff;font-size:14px}
+#motion{display:grid;place-items:center;padding:0;position:absolute;right:5vw;top:calc(100% - 158px);z-index:3;width:40px;height:40px;border-radius:50%;background:#0d0b1099;border:1px solid #fff4;color:#fff;font-size:14px}
 #motion:hover{background:#d1092c}
 .miniFace{height:42px;width:42px;border-radius:50%;background:var(--hero) center 3%/145% no-repeat #681023}
 #cursor{display:none!important}
@@ -60,3 +60,5 @@ body:not(.still) .lead{translate:0 var(--leadShift,0px)}
 
 #keyart canvas{user-select:none}
 
+
+body:not(.still) #motion .playIcon,body.still #motion .pauseIcon{display:none}

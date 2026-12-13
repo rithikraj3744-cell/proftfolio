@@ -107,7 +107,7 @@ function tick(ms){
 function run(){if(!frame)frame=requestAnimationFrame(tick)}
 function toggle(){
  document.body.classList.toggle('still',paused)
- const b=$('#motion');b.textContent=paused?'â–¶':'â…¡';b.title=paused?'Play 3D animation':'Pause 3D animation';b.setAttribute('aria-label',b.title)
+ const b=$('#motion');b.title=paused?'Play 3D animation':'Pause 3D animation';b.setAttribute('aria-label',b.title)
  if(!paused)run()
 }
 $('#motion').onclick=()=>{paused=!paused;toggle()}
