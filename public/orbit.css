@@ -1,0 +1,62 @@
+#top{isolation:isolate;background:radial-gradient(ellipse at 74% 44%,#510b1d 0,#200810 26%,transparent 52%),linear-gradient(119deg,#0a090d 39%,#10070e 75%,#08070c);height:max(100svh,740px);padding-inline:6vw}
+#top:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffafbd32 .7px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at 70% 40%,black,transparent 75%)}
+#top:after{content:"";position:absolute;inset:auto 0 0;height:17%;background:linear-gradient(transparent,#0c0c10);pointer-events:none}
+header .brand{color:#fff;font-size:11px;letter-spacing:.19em}header .brand i{font:900 italic 24px Inter;letter-spacing:-.13em;margin-right:6px;color:#ff2648}
+#keyart{background:none;width:56%;mask-image:none;touch-action:pan-y;cursor:grab}
+#keyart:active{cursor:grabbing}
+#keyart canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#keyart .mainPhoto{width:100%;height:79%;left:0;top:16%;background-position:50% 0;background-size:contain;mask-image:linear-gradient(black 63%,transparent 96%);filter:drop-shadow(0 0 15px #40091999);pointer-events:none}
+#keyart .stat{display:none}
+.lead{padding-top:2vh;width:48%;z-index:1;perspective:1000px}
+.signal{display:flex;align-items:center;gap:13px;font:600 12px Inter;letter-spacing:.24em;color:#ff6079}
+.signal b{display:block;width:30px;height:2px;background:#ff3757;box-shadow:0 0 12px #ff1a39}
+.lead h1{font:400 clamp(80px,10.65vw,220px)/.95 Bebas;letter-spacing:-.012em;transform:rotateY(var(--turn,0deg)) scaleX(1.08);transform-origin:0 50%;color:#fff7ed;background:none;text-shadow:0 1px #ddb6b3,0 2px #af7e81,0 3px #793946,0 5px #3d1a24,0 15px 40px #0009;margin:20px 0 12px}
+.lead h1 span{color:#ff173f;text-shadow:0 4px #810a25,0 0 38px #ff244b66}
+.lead .meta{margin:0 0 24px}.lead .blurb{max-width:450px;font-weight:400;line-height:1.65;margin:21px 0;color:#ccc3cb}
+.lead .focus{max-width:450px;gap:8px}.focus button{background:#ffffff06;border-color:#ffffff21;border-radius:28px;font-size:13px;color:#efe6e9;font-weight:500}
+.lead .actions{margin-top:26px}.lead .btn{border-radius:9px;min-height:50px;padding:0 23px}.lead #trailer{background:#ea1235;color:white;box-shadow:0 6px 30px #b009303d}.lead .btn:hover{transform:translateY(-3px);filter:brightness(1.16)}.resume3{font-size:14px;margin-left:9px;font-weight:600}
+#motion{position:absolute;right:5vw;top:calc(100% - 158px);z-index:3;width:40px;height:40px;border-radius:50%;background:#0d0b1099;border:1px solid #fff4;color:#fff;font-size:14px}
+#motion:hover{background:#d1092c}
+.miniFace{height:42px;width:42px;border-radius:50%;background:var(--hero) center 3%/145% no-repeat #681023}
+#cursor{display:none!important}
+body:not(.still) :is(.tile,.rankcard,.skill,.film,.episode,.poster,.person){transition:transform .23s ease-out,border-color .25s;transform:perspective(1000px) rotateX(var(--ax,0deg)) rotateY(var(--ay,0deg)) translateZ(var(--depth,0px));transform-style:preserve-3d}
+.skill span{transform:translateZ(14px)}
+body.still *,body.still *:before,body.still *:after{animation-play-state:paused!important}
+@media(max-width:1050px){#top{padding-inline:4vw}.lead .btn{padding:0 14px}.lead .actions{gap:8px}.lead .focus button{font-size:11px}.resume3{margin-left:0;font-size:12px}}
+@media(max-width:700px){
+#top{height:auto;padding:min(98vw,62svh) 6vw 78px;background:radial-gradient(ellipse 72% 40% at 50% 24%,#540d21,transparent),#0c0c10}
+#keyart{width:100%;height:min(111vw,70svh);top:34px}
+#keyart .mainPhoto{height:84%;top:9%;width:100%;left:0}
+.lead{width:100%;padding-top:0}.lead h1{font-size:19vw;margin:10px 0 9px}.signal{font-size:10px}.signal b{width:23px}
+.lead .meta{font-size:12px;gap:8px;margin-bottom:14px}.lead .focus button{padding:8px 2px;font-size:clamp(10px,2.9vw,13px)}
+.lead .blurb{margin:14px 0;font-size:14px}.lead .actions{margin-top:15px}.lead .btn{min-height:43px;flex:none;font-size:13px;padding:0 12px}
+#motion{top:min(86vw,54svh);right:4vw;width:34px;height:34px}#continue{margin-top:-24px}header .brand{font-size:10px}
+}
+@media(max-width:700px){
+#top{padding-top:calc(min(103vw,65svh) + 34px);padding-bottom:93px}
+#keyart{mask-image:linear-gradient(black 76%,transparent 95%)}
+#motion{top:calc(min(90vw,55svh) + 20px)}
+}
+@media(min-width:701px) and (max-width:930px){.lead{width:51%}.lead h1{font-size:10.8vw}#keyart{width:53%}#keyart .mainPhoto{top:24%}}
+@media(min-aspect-ratio:2/1) and (min-width:1150px){#top{min-height:46vw}.lead h1{font-size:9.4vw}#keyart .mainPhoto{height:78%}}
+body.still .lead,body.still .mainPhoto,body.still .introName,body.still .openingPhoto,body.still .openingBottom{animation:none!important}
+#keyart .mainPhoto{transform-origin:50% 43%;will-change:transform;animation:portraitOrbit 8s ease-in-out infinite}
+@keyframes portraitOrbit{
+ 0%,100%{transform:translate3d(-.75%,.7%,0) scale(1)}
+ 25%{transform:translate3d(.35%,-1.7%,0) scale(1.035)}
+ 50%{transform:translate3d(.92%,-.35%,0) scale(1.055)}
+ 75%{transform:translate3d(-.2%,1.45%,0) scale(1.024)}
+}
+body.still #keyart .mainPhoto{animation-play-state:paused!important}
+#pageTrace{position:fixed;top:0;left:0;width:100%;height:3px;transform-origin:left;scale:0 1;z-index:15;pointer-events:none;background:linear-gradient(90deg,#9a0020,#ff1749 70%,#ffafbd);box-shadow:0 0 14px #ff1749}
+body:not(.still) .depthLayer{translate:0 var(--rise,0px);scale:var(--zoom,1);opacity:var(--alpha,1);rotate:x var(--tilt,0deg)}
+body:not(.still) .film{rotate:y var(--side,0deg);scale:var(--size,1)}
+body:not(.still) #keyart .mainPhoto{translate:0 var(--lift,0px)}
+body:not(.still) .lead{translate:0 var(--leadShift,0px)}
+@media(prefers-reduced-motion:reduce){body:not(.still) #keyart .mainPhoto{animation:portraitOrbit 8s ease-in-out infinite!important}}
+#keyart #orbitalStage{visibility:hidden;mask-image:linear-gradient(black 68%,transparent 88%)}
+#keyart.rendered #orbitalStage{visibility:visible}
+#keyart.rendered :is(#space,#front,.mainPhoto){visibility:hidden}
+#keyart .mainPhoto{animation:portraitOrbit 4.4s ease-in-out infinite!important}
+#keyart canvas{user-select:none}
+
